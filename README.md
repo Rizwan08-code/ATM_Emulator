@@ -1,7 +1,6 @@
-# ATM Simulation System
+# ATM Emulator
 
-
-A professional Object-Oriented ATM Simulation System built using **Python** and **Flask**. The project demonstrates the four pillars of Object-Oriented Programming while implementing a realistic ATM workflow including PIN authentication, withdrawal limits, transaction history, logging, and an interactive web dashboard.
+A professional Object-Oriented ATM Emulator System built using **Python** and **Flask**. The project demonstrates the four pillars of Object-Oriented Programming while implementing a realistic ATM workflow including PIN authentication, withdrawal limits, transaction history, logging, and an interactive web dashboard.
 
 ---
 
