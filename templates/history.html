@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}History &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h2>Transaction History for {{ holder }}</h2>
+
+    {% if rows %}
+
+    <table class="grid" data-testid="history-table">
+
+        <thead>
+            <tr>
+                <th>When</th>
+                <th>Txn ID</th>
+                <th>Bank</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Balance</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for row in rows %}
+
+            <tr class="row-{{ row.status|lower }}">
+
+                <td>{{ row.timestamp }}</td>
+
+                <td>{{ row.txn_id }}</td>
+
+                <td>{{ row.bank }}</td>
+
+                <td>{{ row.txn_type }}</td>
+
+                <td>Rs. {{ row.amount }}</td>
+
+                <td>{{ row.status }}</td>
+
+                <td>
+                    {% if row.balance_after %}
+                        Rs. {{ row.balance_after }}
+                    {% else %}
+                        &mdash;
+                    {% endif %}
+                </td>
+
+                <td>{{ row.message }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p class="muted">
+        You do not have any transactions yet.
+    </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

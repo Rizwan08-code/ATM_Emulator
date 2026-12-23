@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card hero">
+
+    <div>
+        <p class="muted">Signed in as</p>
+
+        <h2 data-testid="holder-name">
+            {{ holder }}
+        </h2>
+
+        <p class="muted">
+            Card {{ card_number }}
+        </p>
+    </div>
+
+    <div class="hero-metric">
+        <p class="muted">Available Balance</p>
+
+        <p class="metric" data-testid="balance-value">
+            Rs. {{ bank.balance }}
+        </p>
+    </div>
+
+</section>
+
+<section class="metrics-grid">
+
+    <div class="metric-card">
+        <p>Remaining Amount Limit</p>
+
+        <strong data-testid="remaining-amount">
+            Rs. {{ bank.remaining_amount_limit }}
+        </strong>
+
+        <small>
+            Cap: Rs. {{ bank.initial_amount_cap }}
+        </small>
+    </div>
+
+    <div class="metric-card">
+        <p>Remaining Transactions</p>
+
+        <strong data-testid="remaining-txn">
+            {{ bank.remaining_transactions }}
+        </strong>
+
+        <small>
+            Cap: {{ bank.initial_txn_cap }}
+        </small>
+    </div>
+
+    <div class="metric-card">
+        <p>Bank</p>
+
+        <strong>
+            {{ bank.bank }}
+        </strong>
+
+        <small>
+            <a
+                href="{{ url_for('select_bank') }}"
+                data-testid="switch-bank-link"
+            >
+                Switch Bank
+            </a>
+        </small>
+    </div>
+
+    <div class="metric-card">
+        <p>Total Deposits (session)</p>
+
+        <strong data-testid="total-deposits">
+            Rs. {{ totals.total_deposits }}
+        </strong>
+    </div>
+
+    <div class="metric-card">
+        <p>Total Withdrawals (session)</p>
+
+        <strong data-testid="total-withdrawals">
+            Rs. {{ totals.total_withdrawals }}
+        </strong>
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h3>Withdraw Cash</h3>
+
+    <form
+        method="POST"
+        action="{{ url_for('withdraw') }}"
+        class="withdraw-form"
+        data-testid="withdraw-form"
+    >
+
+        <label>
+
+            <span>Amount (Rs.)</span>
+
+            <input
+                type="number"
+                name="amount"
+                min="100"
+                step="100"
+                required
+                data-testid="withdraw-amount-input"
+            >
+
+        </label>
+
+        <button
+            type="submit"
+            class="primary"
+            data-testid="withdraw-submit-btn"
+        >
+            Withdraw
+        </button>
+
+    </form>
+
+    <div class="chip-row">
+
+        {% for preset in [500, 1000, 2000, 5000, 10000] %}
+
+        <form method="POST" action="{{ url_for('withdraw') }}">
+
+            <input
+                type="hidden"
+                name="amount"
+                value="{{ preset }}"
+            >
+
+            <button
+                type="submit"
+                class="chip"
+                data-testid="preset-{{ preset }}-btn"
+            >
+                Rs. {{ preset }}
+            </button>
+
+        </form>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h3>Deposit Cash</h3>
+
+    <form
+        method="POST"
+        action="{{ url_for('deposit') }}"
+        class="withdraw-form"
+        data-testid="deposit-form"
+    >
+
+        <label>
+
+            <span>Amount (Rs.)</span>
+
+            <input
+                type="number"
+                name="amount"
+                min="100"
+                step="100"
+                required
+                data-testid="deposit-amount-input"
+            >
+
+        </label>
+
+        <button
+            type="submit"
+            class="primary"
+            data-testid="deposit-submit-btn"
+        >
+            Deposit
+        </button>
+
+    </form>
+
+</section>
+
+<section class="card">
+
+    <h3>Recent Transactions</h3>
+
+    {% if recent %}
+
+    <table class="grid" data-testid="recent-table">
+
+        <thead>
+            <tr>
+                <th>When</th>
+                <th>Txn ID</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for row in recent %}
+
+            <tr class="row-{{ row.status|lower }}">
+
+                <td>{{ row.timestamp }}</td>
+
+                <td>{{ row.txn_id }}</td>
+
+                <td>{{ row.txn_type }}</td>
+
+                <td>
+                    Rs. {{ row.amount }}
+                </td>
+
+                <td>{{ row.status }}</td>
+
+                <td>{{ row.message }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p class="muted">
+        No transactions yet. Start by withdrawing or depositing above.
+    </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

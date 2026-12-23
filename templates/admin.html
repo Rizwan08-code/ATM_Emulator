@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Admin &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h2>Admin Dashboard</h2>
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+            <p>Registered Cards</p>
+            <strong data-testid="admin-cards">
+                {{ cards|length }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Total Transactions</p>
+            <strong data-testid="admin-total">
+                {{ summary.total_transactions }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Today's Transactions</p>
+            <strong data-testid="admin-today">
+                {{ summary.todays_transactions }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Successful</p>
+            <strong data-testid="admin-success">
+                {{ summary.successful }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Failed</p>
+            <strong data-testid="admin-failed">
+                {{ summary.failed }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Total Deposits</p>
+            <strong data-testid="admin-deposits">
+                {{ summary.total_deposits }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Total Withdrawals</p>
+            <strong data-testid="admin-withdrawals">
+                {{ summary.total_withdrawals }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Total Cash Deposited</p>
+            <strong data-testid="admin-cash-deposited">
+                Rs. {{ summary.total_cash_deposited }}
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <p>Total Cash Withdrawn</p>
+            <strong data-testid="admin-cash-withdrawn">
+                Rs. {{ summary.total_cash_withdrawn }}
+            </strong>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h3>Latest Activity</h3>
+
+    {% if rows %}
+
+    <table class="grid" data-testid="admin-table">
+
+        <thead>
+            <tr>
+                <th>When</th>
+                <th>Txn ID</th>
+                <th>Card</th>
+                <th>Holder</th>
+                <th>Bank</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for row in rows %}
+
+            <tr class="row-{{ row.status|lower }}">
+
+                <td>{{ row.timestamp }}</td>
+
+                <td>{{ row.txn_id }}</td>
+
+                <td>{{ row.card_number }}</td>
+
+                <td>{{ row.holder }}</td>
+
+                <td>{{ row.bank }}</td>
+
+                <td>{{ row.txn_type }}</td>
+
+                <td>Rs. {{ row.amount }}</td>
+
+                <td>{{ row.status }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p class="muted">
+        No transaction records available.
+    </p>
+
+    {% endif %}
+
+</section>
+
+<section class="card">
+
+    <h3>Registered Cards ({{ cards|length }})</h3>
+
+    {% if cards %}
+
+    <div class="table-scroll" style="max-height: 420px; overflow-y: auto;">
+
+    <table class="grid" data-testid="admin-cards-table">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Card Number</th>
+                <th>Holder</th>
+                <th>Bank</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for c in cards %}
+
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ c.card_number }}</td>
+                <td>{{ c.holder }}</td>
+                <td>{{ c.bank }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    </div>
+
+    {% else %}
+
+    <p class="muted">
+        No cards registered.
+    </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,215 @@
+
+
+:root {
+    --bg: #0f1720;
+    --surface: #17222f;
+    --surface-2: #1e2b3a;
+    --border: #2a3a4c;
+    --text: #e6edf3;
+    --muted: #8fa1b3;
+    --accent: #f4b23c;
+    --accent-strong: #f39c12;
+    --success: #35d07f;
+    --error: #ff6b6b;
+    --info: #6fb1fc;
+    --radius: 14px;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top left, #1a2634 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(15, 23, 32, 0.85);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand { display: flex; align-items: center; gap: 0.85rem; }
+.brand h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.02em; }
+.brand p { margin: 0.15rem 0 0; font-size: 0.75rem; color: var(--muted); }
+.brand-mark {
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--accent), var(--accent-strong));
+    color: #1a1a1a;
+    font-weight: 700; font-size: 1.15rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(243, 156, 18, 0.35);
+}
+
+nav a {
+    color: var(--text);
+    margin-left: 1.1rem;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    transition: background 120ms ease;
+}
+nav a:hover { background: var(--surface-2); text-decoration: none; }
+nav .danger { color: var(--error); }
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.card h2 { margin-top: 0; }
+.muted { color: var(--muted); }
+
+.login-card { max-width: 460px; }
+.login-card label {
+    display: flex; flex-direction: column; gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+.login-card input,
+.withdraw-form input {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 120ms;
+}
+.login-card input:focus,
+.withdraw-form input:focus { border-color: var(--accent); }
+
+button {
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    transition: transform 100ms, box-shadow 120ms, background 120ms;
+}
+button.primary {
+    background: linear-gradient(140deg, var(--accent), var(--accent-strong));
+    color: #1a1a1a;
+    box-shadow: 0 8px 22px rgba(243, 156, 18, 0.35);
+}
+button.primary:hover { transform: translateY(-1px); }
+
+.grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+.grid th, .grid td {
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.grid th { color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.72rem; }
+.grid tr.row-success td { color: var(--success); }
+.grid tr.row-failed td { color: var(--error); }
+
+.flash-stack { display: flex; flex-direction: column; gap: 0.5rem; }
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid;
+    font-size: 0.92rem;
+}
+.flash-success { background: rgba(53, 208, 127, 0.1); border-color: var(--success); color: var(--success); }
+.flash-error   { background: rgba(255, 107, 107, 0.1); border-color: var(--error); color: var(--error); }
+.flash-info    { background: rgba(111, 177, 252, 0.1); border-color: var(--info); color: var(--info); }
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+.hero .metric { font-size: 2rem; margin: 0.25rem 0 0; color: var(--accent); font-weight: 700; }
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+.metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+}
+.metric-card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.metric-card strong { display: block; margin: 0.35rem 0 0.25rem; font-size: 1.6rem; }
+.metric-card small { color: var(--muted); }
+
+.withdraw-form {
+    display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;
+}
+.withdraw-form label { flex: 1 1 220px; display: flex; flex-direction: column; gap: 0.35rem; }
+
+.chip-row { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+.chip:hover { border-color: var(--accent); }
+
+.bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.bank-tile {
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 1.4rem 1.2rem;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex; flex-direction: column; gap: 0.35rem;
+}
+.bank-tile.highlight { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(244, 178, 60, 0.15); }
+.bank-code { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.bank-name { color: var(--muted); font-size: 0.9rem; }
+
+footer { text-align: center; padding: 2rem 0; color: var(--muted); font-size: 0.8rem; }
+
+.receipt-card { max-width: 520px; }
+.receipt-card table.grid th {
+    text-align: left;
+    text-transform: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    width: 40%;
+}
+

@@ -1,0 +1,5 @@
+2026-12-18 21:20:31 | INFO    | auth            | Seeded 50 demo cards.
+2026-12-18 21:20:31 | DEBUG   | banks           | HDFC Bank debited Rs.5000 | New State: {'bank': 'HDFC Bank', 'balance': 45000, 'remaining_amount_limit': 15000, 'remaining_transactions': 2, 'initial_amount_cap': 20000, 'initial_txn_cap': 3, 'total_deposited': 0, 'total_withdrawn': 5000}
+2026-12-18 21:20:31 | DEBUG   | banks           | HDFC Bank credited Rs.5000 | New State: {'bank': 'HDFC Bank', 'balance': 15000, 'remaining_amount_limit': 20000, 'remaining_transactions': 3, 'initial_amount_cap': 20000, 'initial_txn_cap': 3, 'total_deposited': 5000, 'total_withdrawn': 0}
+2026-12-18 21:20:45 | INFO    | auth            | Seeded 50 demo cards.
+2026-12-18 21:24:11 | INFO    | auth            | Seeded 50 demo cards.

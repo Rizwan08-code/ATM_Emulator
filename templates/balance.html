@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Balance Enquiry &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card hero">
+
+    <div>
+        <p class="muted">Signed in as</p>
+
+        <h2>{{ holder }}</h2>
+
+        <p class="muted">
+            Card {{ card_number }} &middot; {{ bank.bank }}
+        </p>
+    </div>
+
+    <div class="hero-metric">
+        <p class="muted">Available Balance</p>
+
+        <p class="metric" data-testid="balance-enquiry-value">
+            Rs. {{ bank.balance }}
+        </p>
+    </div>
+
+</section>
+
+<section class="metrics-grid">
+
+    <div class="metric-card">
+        <p>Remaining Amount Limit</p>
+        <strong>Rs. {{ bank.remaining_amount_limit }}</strong>
+        <small>Cap: Rs. {{ bank.initial_amount_cap }}</small>
+    </div>
+
+    <div class="metric-card">
+        <p>Remaining Transactions</p>
+        <strong>{{ bank.remaining_transactions }}</strong>
+        <small>Cap: {{ bank.initial_txn_cap }}</small>
+    </div>
+
+</section>
+
+{% endblock %}

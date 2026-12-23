@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card receipt-card">
+
+    <h2>Transaction Receipt</h2>
+
+    <table class="grid" data-testid="receipt-table">
+        <tbody>
+            <tr><th>Txn ID</th><td>{{ row.txn_id }}</td></tr>
+            <tr><th>Date &amp; Time</th><td>{{ row.timestamp }}</td></tr>
+            <tr><th>Card Number</th><td>XXXX-XXXX-XXXX-{{ row.card_number[-4:] }}</td></tr>
+            <tr><th>Holder Name</th><td>{{ row.holder }}</td></tr>
+            <tr><th>Bank</th><td>{{ row.bank }}</td></tr>
+            <tr><th>Type</th><td>{{ row.txn_type }}</td></tr>
+            <tr><th>Amount</th><td>Rs. {{ row.amount }}</td></tr>
+            <tr><th>Balance</th><td>Rs. {{ row.balance_after }}</td></tr>
+            <tr><th>Status</th><td>{{ row.status }}</td></tr>
+        </tbody>
+    </table>
+
+    {% if denominations %}
+
+    <h3>Cash Denomination</h3>
+
+    <table class="grid" data-testid="denomination-table">
+        <thead>
+            <tr><th>Note</th><th>Count</th></tr>
+        </thead>
+        <tbody>
+            {% for note, count in denominations %}
+            <tr>
+                <td>Rs. {{ note }}</td>
+                <td>&times; {{ count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% endif %}
+
+    <p class="muted" style="margin-top: 1.5rem;">
+        <a href="{{ url_for('dashboard') }}">&larr; Back to Dashboard</a>
+    </p>
+
+</section>
+
+{% endblock %}

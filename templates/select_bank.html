@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Bank &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h2>Choose Your Bank</h2>
+
+    <p class="muted">
+        Your card is issued by
+        <strong>{{ default_bank }}</strong>,
+        but you can choose any supported bank for this ATM session.
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('select_bank') }}"
+        class="bank-grid"
+        data-testid="select-bank-form"
+    >
+
+        {% if banks %}
+
+            {% for code in banks %}
+
+            <button
+                type="submit"
+                name="bank_code"
+                value="{{ code }}"
+                class="bank-tile {% if code == default_bank %}highlight{% endif %}"
+                data-testid="bank-{{ code|lower }}-btn"
+            >
+
+                <span class="bank-code">
+                    {{ code }}
+                </span>
+
+                <span class="bank-name">
+                    {{ code }} Bank
+                </span>
+
+                {% if code == default_bank %}
+                    <span class="default-tag">
+                        Default
+                    </span>
+                {% endif %}
+
+            </button>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="muted">
+                No banks are currently available.
+            </p>
+
+        {% endif %}
+
+    </form>
+
+</section>
+
+{% endblock %}

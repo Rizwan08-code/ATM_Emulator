@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Mini Statement &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h2>Mini Statement for {{ holder }}</h2>
+
+    <p class="muted">Your latest 5 transactions.</p>
+
+    {% if rows %}
+
+    <table class="grid" data-testid="mini-statement-table">
+
+        <thead>
+            <tr>
+                <th>When</th>
+                <th>Txn ID</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for row in rows %}
+
+            <tr class="row-{{ row.status|lower }}">
+
+                <td>{{ row.timestamp }}</td>
+
+                <td>{{ row.txn_id }}</td>
+
+                <td>{{ row.txn_type }}</td>
+
+                <td>Rs. {{ row.amount }}</td>
+
+                <td>{{ row.status }}</td>
+
+                <td>
+                    {% if row.balance_after %}
+                        Rs. {{ row.balance_after }}
+                    {% else %}
+                        &mdash;
+                    {% endif %}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p class="muted">
+        You do not have any transactions yet.
+    </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

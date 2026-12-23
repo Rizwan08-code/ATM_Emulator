@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Login &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card login-card">
+    <h2>Insert Your Card</h2>
+
+    <p class="muted">
+        Use one of the demo cards listed below to sign in.
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('login') }}"
+        data-testid="login-form"
+    >
+
+        <label for="card_number">
+            <span>Card Number</span>
+        </label>
+
+        <input
+            id="card_number"
+            type="text"
+            name="card_number"
+            placeholder="XXXX-XXXX-XXXX-XXXX"
+            autocomplete="off"
+            required
+            data-testid="login-card-input"
+        >
+
+        <label for="pin">
+            <span>4-Digit PIN</span>
+        </label>
+
+        <input
+            id="pin"
+            type="password"
+            name="pin"
+            maxlength="4"
+            pattern="[0-9]{4}"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+            data-testid="login-pin-input"
+        >
+
+        <button
+            type="submit"
+            class="primary"
+            data-testid="login-submit-btn"
+        >
+            Sign In
+        </button>
+
+    </form>
+
+</section>
+
+<section class="card">
+
+    <h3>Demo Cards</h3>
+
+    <table class="grid">
+
+        <thead>
+            <tr>
+                <th>Card Number</th>
+                <th>Holder</th>
+                <th>Bank</th>
+                <th>PIN (Demo)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% if cards %}
+
+                {% for c in cards %}
+
+                <tr>
+                    <td>{{ c.card_number }}</td>
+                    <td>{{ c.holder }}</td>
+                    <td>{{ c.bank }}</td>
+                    <td>See README</td>
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+                    <td colspan="4" style="text-align:center;">
+                        No demo cards available.
+                    </td>
+                </tr>
+
+            {% endif %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+{% endblock %}

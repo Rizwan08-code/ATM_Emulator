@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login &middot; ATM{% endblock %}
+
+{% block content %}
+
+<section class="card login-card">
+
+    <h2>Admin Access</h2>
+
+    <p class="muted">
+        Enter the admin PIN to view aggregate statistics.
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('admin') }}"
+        data-testid="admin-login-form"
+    >
+
+        <label for="pin">
+            <span>Admin PIN</span>
+        </label>
+
+        <input
+            id="pin"
+            type="password"
+            name="pin"
+            required
+            autocomplete="off"
+            data-testid="admin-pin-input"
+        >
+
+        <button
+            type="submit"
+            class="primary"
+            data-testid="admin-submit-btn"
+        >
+            Enter
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}
